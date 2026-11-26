@@ -127,24 +127,13 @@ export default function LandingPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 bg-black/40 backdrop-blur-xl border border-[#f5f5dc]/20 px-6 py-3"
+              className="flex items-center bg-black/40 backdrop-blur-xl border border-[#f5f5dc]/20 px-6 py-3"
             >
               {/* Badge alternance */}
               <div className="flex items-center gap-2">
                 <PulsingDot className="bg-[#f5f5dc]" />
                 <span className="text-[#f5f5dc] text-[10px] md:text-xs tracking-[0.22em] uppercase">
                   Alternance · Ransau Système
-                </span>
-              </div>
-
-              {/* Séparateur vertical */}
-              <span className="hidden sm:block w-px h-4 bg-[#f5f5dc]/20" />
-
-              {/* Info MSc */}
-              <div className="flex items-center gap-2">
-                <span className="text-[#f5f5dc]/40 text-[10px] select-none">◈</span>
-                <span className="text-[#f5f5dc]/70 text-[10px] md:text-xs tracking-[0.18em] uppercase">
-                  MSc SUPINFO · Web, Mobile & Cloud
                 </span>
               </div>
             </motion.div>
