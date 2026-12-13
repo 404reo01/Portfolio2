@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import LandingPage from './components/LandingPage';
 import CharacterIntro from './components/CharacterIntro';
-import Lore from './components/Lore';
 import Quests from './components/Quests';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -18,7 +17,6 @@ function App() {
   const accueilRef     = useRef(null);
   const projetsRef     = useRef(null);
   const experiencesRef = useRef(null);
-  const loreRef        = useRef(null);
   const sidequestsRef  = useRef(null);
   const contactRef     = useRef(null);
 
@@ -36,10 +34,6 @@ function App() {
 
       <div ref={experiencesRef}>
         <CharacterIntro />
-      </div>
-
-      <div ref={loreRef}>
-        <Lore />
       </div>
 
       <div ref={projetsRef}>
@@ -61,7 +55,6 @@ function App() {
         projetsRef={projetsRef}
         experiencesRef={experiencesRef}
         contactRef={contactRef}
-        loreRef={loreRef}
         sidequestsRef={sidequestsRef}
       />
 
@@ -70,7 +63,6 @@ function App() {
       <Achievement
         accueilRef={accueilRef}
         experiencesRef={experiencesRef}
-        loreRef={loreRef}
         projetsRef={projetsRef}
         sidequestsRef={sidequestsRef}
         contactRef={contactRef}

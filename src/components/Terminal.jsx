@@ -7,8 +7,6 @@ const NAV_MAP = {
   accueil:     'Accueil',
   competences: 'CharacterIntro',
   skills:      'CharacterIntro',
-  parcours:    'Lore',
-  lore:        'Lore',
   projets:     'Quests',
   projects:    'Quests',
   hobbies:     'Sidequests',
@@ -26,8 +24,8 @@ const HELP_LINES = [
   '│  help              Afficher cette aide        │',
   '│  whoami            Infos sur le développeur   │',
   '│  cd <section>      Naviguer vers une section  │',
-  '│    accueil · competences · parcours           │',
-  '│    projets · hobbies · contact                │',
+  '│    accueil · competences · projets            │',
+  '│    hobbies · contact                          │',
   '│  ssh               Accéder au CV interactif   │',
   '│  clear             Vider le terminal          │',
   '│  exit / q          Fermer                     │',
@@ -115,7 +113,7 @@ export default function Terminal({ onPhysics }) {
       } else {
         push([
           `Erreur : section "${target}" inconnue.`,
-          'Sections : accueil · competences · parcours · projets · hobbies · contact',
+          'Sections : accueil · competences · projets · hobbies · contact',
         ]);
       }
 

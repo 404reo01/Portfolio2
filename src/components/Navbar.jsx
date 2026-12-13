@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 const NAV_ITEMS = [
   { label: 'Accueil',     target: 'Accueil' },
   { label: 'Compétences', target: 'CharacterIntro' },
-  { label: 'Parcours',    target: 'Lore' },
   { label: 'Projets',     target: 'Quests' },
   { label: 'Hobbies',     target: 'Sidequests' },
   { label: 'Contact',     target: 'Contact' },

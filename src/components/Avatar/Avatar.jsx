@@ -8,7 +8,6 @@ const IDLE_TIMEOUT = 20_000;
 const DIALOGUES = {
   Accueil:     "Bienvenue dans mon portfolio ! Je suis Rayan, développeur full-stack passionné.",
   Experiences: "Voici mes stats et mon parcours. Je suis un développeur plutôt équilibré.",
-  Lore:        "Mon journal de bord... On y voit tout mon parcours.",
   Projets:     "Voici mes quêtes principales, mes projets les plus passionnants.",
   Sidequests:  "Mes quêtes annexes. Karaté, Mangas... c'est ce qui me booste.",
   Contact:     "N'hésite pas à me contacter pour collaborer !",
@@ -20,7 +19,7 @@ const IDLE_DIALOGUES = [
   "Sys_Idle // En attente de mission.",
 ];
 
-export default function Avatar({ accueilRef, projetsRef, experiencesRef, contactRef, loreRef, sidequestsRef }) {
+export default function Avatar({ accueilRef, projetsRef, experiencesRef, contactRef, sidequestsRef }) {
   const [currentDialogue, setCurrentDialogue] = useState(DIALOGUES.Accueil);
   const [isIdle, setIsIdle]                   = useState(false);
   const [idleIndex, setIdleIndex]             = useState(0);
@@ -30,7 +29,6 @@ export default function Avatar({ accueilRef, projetsRef, experiencesRef, contact
 
   const isAccueilVisible     = useIntersectionObserver(accueilRef,     { threshold: 0.5 });
   const isExperiencesVisible = useIntersectionObserver(experiencesRef, { threshold: 0.5 });
-  const isLoreVisible        = useIntersectionObserver(loreRef,        { threshold: 0.5 });
   const isProjetsVisible     = useIntersectionObserver(projetsRef,     { threshold: 0.5 });
   const isSidequestsVisible  = useIntersectionObserver(sidequestsRef,  { threshold: 0.5 });
   const isContactVisible     = useIntersectionObserver(contactRef,     { threshold: 0.5 });
@@ -43,12 +41,11 @@ export default function Avatar({ accueilRef, projetsRef, experiencesRef, contact
     if (isContactVisible)        section = 'Contact';
     else if (isSidequestsVisible) section = 'Sidequests';
     else if (isProjetsVisible)    section = 'Projets';
-    else if (isLoreVisible)       section = 'Lore';
     else if (isExperiencesVisible) section = 'Experiences';
 
     activeSectionRef.current = section;
     setCurrentDialogue(DIALOGUES[section]);
-  }, [isAccueilVisible, isExperiencesVisible, isLoreVisible, isProjetsVisible, isSidequestsVisible, isContactVisible, isIdle]);
+  }, [isAccueilVisible, isExperiencesVisible, isProjetsVisible, isSidequestsVisible, isContactVisible, isIdle]);
 
   /* 2 — Détection inactivité — effect monté une seule fois */
   useEffect(() => {

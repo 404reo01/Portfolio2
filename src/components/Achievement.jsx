@@ -2,16 +2,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 
-const ALL_SECTIONS = ['Accueil', 'Experiences', 'Lore', 'Projets', 'Sidequests', 'Contact'];
+const ALL_SECTIONS = ['Accueil', 'Experiences', 'Projets', 'Sidequests', 'Contact'];
 
-export default function Achievement({ accueilRef, experiencesRef, loreRef, projetsRef, sidequestsRef, contactRef }) {
+export default function Achievement({ accueilRef, experiencesRef, projetsRef, sidequestsRef, contactRef }) {
   const [show, setShow]       = useState(false);
   const [fired, setFired]     = useState(false);
   const visitedRef            = useRef(new Set());
 
   const isAccueilVisible     = useIntersectionObserver(accueilRef,     { threshold: 0.3 });
   const isExperiencesVisible = useIntersectionObserver(experiencesRef, { threshold: 0.3 });
-  const isLoreVisible        = useIntersectionObserver(loreRef,        { threshold: 0.3 });
   const isProjetsVisible     = useIntersectionObserver(projetsRef,     { threshold: 0.3 });
   const isSidequestsVisible  = useIntersectionObserver(sidequestsRef,  { threshold: 0.3 });
   const isContactVisible     = useIntersectionObserver(contactRef,     { threshold: 0.3 });
@@ -20,11 +19,10 @@ export default function Achievement({ accueilRef, experiencesRef, loreRef, proje
   useEffect(() => {
     if (isAccueilVisible)     visitedRef.current.add('Accueil');
     if (isExperiencesVisible) visitedRef.current.add('Experiences');
-    if (isLoreVisible)        visitedRef.current.add('Lore');
     if (isProjetsVisible)     visitedRef.current.add('Projets');
     if (isSidequestsVisible)  visitedRef.current.add('Sidequests');
     if (isContactVisible)     visitedRef.current.add('Contact');
-  }, [isAccueilVisible, isExperiencesVisible, isLoreVisible, isProjetsVisible, isSidequestsVisible, isContactVisible]);
+  }, [isAccueilVisible, isExperiencesVisible, isProjetsVisible, isSidequestsVisible, isContactVisible]);
 
   /* Déclencher l'achievement quand Contact visible + tout vu */
   useEffect(() => {

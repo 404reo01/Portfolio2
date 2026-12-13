@@ -10,7 +10,7 @@ import React from 'react';
  */
 
 const VARIANTS = {
-  // Verre clair — Quests carousel, Lore
+  // Verre clair — Quests carousel
   light:  'bg-black/35 backdrop-blur-2xl border border-white/15',
   // Verre foncé — Sidequests contenu
   dark:   'bg-black/55 backdrop-blur-[40px] border border-white/10',
